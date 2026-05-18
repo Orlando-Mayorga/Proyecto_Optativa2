@@ -1,0 +1,139 @@
+<%- include('encabezado.ejs') %>
+
+    <!--Boton nuevo producto-->
+    <!-- <div class="mt-5 mb-2" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+            <a href="#" class="btn btn-primary"><img src="/imagenes/nuevo_blanco.png"> Nuevo producto</a>
+            <input type="button" value="Nuevo producto" class="btn btn-primary">
+        </div> -->
+
+    <button type="button" class="btn btn-primary my-3" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+        <img src="/imagenes/nuevo_blanco.png"> Agregar nuevo producto
+    </button>
+
+
+    <!--fin boton-->
+
+
+
+    <!--Tabla de Productos-->
+    <div>
+        <div class="card">
+            <div class="card-body">
+                <table class="table table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Nombre</th>
+                            <th scope="col">Marca</th>
+                            <th scope="col">Precio</th>
+                            <th scope="col">Stock</th>
+                            <th scope="col">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% let i=1; for (let fila of resultados) { %>
+                            <tr class="align-middle">
+                                <th scope="row">
+                                    <%= i++ %>
+                                </th>
+                                <td>
+                                    <%= fila.nombre %>
+                                </td>
+                                <td>
+                                    <%= fila.marca %>
+                                </td>
+                                <td>
+                                    <%= fila.precio %>
+                                </td>
+                                <td>
+                                    <%= fila.stock %>
+                                </td class="text-center">
+                                <td>
+                                    <!-- <div class="mt-1 mb-0" data-bs-toggle="modal" data-bs-target="#staticBackdrop"> -->
+                                    <a href="/editar?id=<%= fila.id %>" class="btn btn-success"><img
+                                            src="/imagenes/edit.png"> </a>
+                                    <a href="/eliminar?id=<%= fila.id %>"
+                                        onclick="return confirm('Esta seguro de eliminar')" class="btn btn-danger"><img
+                                            src="/imagenes/delete.png"> </a>
+                                    <!-- </div> -->
+                                </td>
+                            </tr>
+                            <% } %>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+        <table class="table table-striped" border="1">
+
+
+        </table>
+    </div>
+    <!--Fin de tabla de pproducto-->
+
+    <!--Vetana de nuevo producto-->
+    <form action="/nuevo" method="post">
+        <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+            aria-labelledby="staticBackdropLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="staticBackdropLabel">Agregar nuevo producto</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <form>
+                        <div class="modal-body">
+
+                            <label>Nombre del producto</label>
+                            <input type="text" name="nombre" class="form-control" placeholder="nombre del producto"
+                                required minlength="4" maxlength="30">
+ 
+                            <label>Marca</label>
+                            <select name="marca" class="form-select">
+                                <% for (let fila of marcas) { %>
+                                    <option value="<%= fila.id %>">
+                                        <%= fila.marca %>
+                                    </option>
+                                    <!-- <option value="1">Marinela</option>
+                                    <option value="2">Sabritas</option>
+                                    <option value="3">CocaCola</option>
+                                    <option value="4">Dolores</option>
+                                    <option value="5">Dolores</option> -->
+                                    <% } %>
+                            </select>
+
+                            <label>Precio</label>
+                            <input type="number" name="precio" class="form-control" required min="0" max="999">
+
+                            <label>Stock</label>
+                            <input type="number" name="stock" class="form-control" required min="0">
+
+                        </div>
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-primary">Agregar</button>
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </form>
+    <!--Fin de ventana de nuevo producto-->
+
+    </div>
+
+
+
+    <%- include('pie_pagina.ejs') %>
+
+
+
+
+
+
+
+
+        <!--TAREA: Validar las funciones principales de los productos-->
